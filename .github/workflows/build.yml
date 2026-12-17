@@ -3,8 +3,17 @@ name: build
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
 
 jobs:
   plugin:
@@ -34,7 +43,64 @@ jobs:
       - name: Build cli
         working-directory: plugin
         run: dotnet build src/OpenUtau.AiPlugin.Cli -p:OpenUtauRoot=${{ github.workspace }}/openutau
+      # The standalone DLL is what the traditional install and the installer job need.
       - uses: actions/upload-artifact@v4
         with:
-          name: oudep
-          path: plugin/dist/*.oudep
+          name: dist
+          path: |
+            plugin/dist/*.oudep
+            plugin/dist/OpenUtau.AiPlugin.dll
+
+  installer:
+    # Inno Setup only runs on Windows; the build itself stays on Linux.
+    runs-on: windows-latest
+    needs: plugin
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Read version from CHANGELOG
+        id: version
+        shell: pwsh
+        run: |
+          $line = Get-Content CHANGELOG.md -Encoding UTF8 |
+                  Where-Object { $_ -match '^\s*##\s*\[Latest\]\s*v?(\S+)' } |
+                  Select-Object -First 1
+          if (-not $line) { throw "CHANGELOG.md 里没有 '## [Latest] X.Y.Z' 行" }
+          if ($line -notmatch '^\s*##\s*\[Latest\]\s*v?(\S+)') { throw "无法解析版本号: $line" }
+          $version = $Matches[1]
+          if ($version -notmatch '^\d+\.\d+\.\d+') { throw "版本号格式可疑: $version" }
+          Write-Host "Version: $version"
+          "value=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --no-progress -y
+
+      - name: Make sure the Chinese language file exists
+        shell: pwsh
+        run: |
+          $isl = "${env:ProgramFiles(x86)}\Inno Setup 6\Languages\ChineseSimplified.isl"
+          if (-not (Test-Path $isl)) {
+            New-Item -ItemType Directory -Force -Path (Split-Path $isl) | Out-Null
+            Invoke-WebRequest -UseBasicParsing -TimeoutSec 60 `
+              -Uri "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/ChineseSimplified.isl" `
+              -OutFile $isl
+          }
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { throw "找不到 ISCC.exe" }
+          & $iscc "/DMyAppVersion=${{ steps.version.outputs.value }}" build\installer.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC 失败，退出码 $LASTEXITCODE" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: build/dist/*.exe
