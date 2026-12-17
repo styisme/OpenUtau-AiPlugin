@@ -1,9 +1,12 @@
 # OpenUtau AI assistant
 
-An AI assistant for [OpenUtau](https://github.com/openutau/OpenUtau), shipped as an OpenUtau
-package instead of a patch to the editor. Install it and the Plugins menu gains chat, lyric
-drafting, lyric filling, lyric rewriting and model settings; delete the package and the app is
-exactly as it was.
+An AI assistant for [OpenUtau](https://github.com/openutau/OpenUtau), shipped as a plugin instead of
+a patch to the editor. Install it and the app gains chat, lyric drafting, lyric filling, lyric
+rewriting and model settings; remove it and the app is exactly as it was.
+
+It works on today's OpenUtau: the traditional install is a DLL in the `Plugins` folder, which the
+app has scanned for years, and it puts an **AI** menu in the main window. The package install adds
+the same thing to a build with the plugin host.
 
 ## Install
 
