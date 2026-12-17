@@ -7,13 +7,35 @@ exactly as it was.
 
 ## Install
 
-1. Get `openutau-ai-1.0.0.oudep` from [Releases](../../releases).
-2. OpenUtau → **Tools → Packages** → *Install* → pick the file. (Or drag it onto the window, if
-   your build accepts package drops.)
-3. Restart, then use the **Plugins** menu.
+Two ways in. The second one works on every OpenUtau build, including current releases, because it
+only uses the plugin mechanism the app has had for years.
 
-The package needs an OpenUtau build that can load UI plugins (`loader: DllLoader`). Any other
-build logs a warning about an unknown loader and leaves the menu empty.
+**1. As a package (builds that can load UI plugins)**
+
+1. Get `openutau-ai-1.1.0.oudep` from [Releases](../../releases).
+2. OpenUtau → **Tools → Packages** → *Install* → pick the file.
+3. Restart, then use the new **Plugins** menu.
+
+Needs a build with the `DllLoader` entrypoint ([openutau/OpenUtau#2679](https://github.com/openutau/OpenUtau/pull/2679)).
+Any other build logs an unknown loader and leaves the menu empty; use method 2 instead.
+
+**2. As a traditional plugin (every build, today)**
+
+1. Get `OpenUtau.AiPlugin.dll` from the same release.
+2. Copy it into the Plugins folder and restart:
+
+   | Platform | Folder |
+   | --- | --- |
+   | Windows | `%APPDATA%\OpenUtau\Plugins` |
+   | macOS | `~/Library/Application Support/OpenUtau/Plugins` |
+   | Linux | `~/.local/share/OpenUtau/Plugins` |
+
+3. Select a part, open the piano roll's **Notes** menu: `AI: Ask the assistant...`,
+   `AI: Draft LRC/SRT...`, `AI: Fill lyrics...`, `AI: Rewrite lyrics...`, `AI: Settings...`.
+
+A DLL in that folder is scanned for `BatchEdit` implementations, which is exactly what these five
+are: launchers that open the assistant window and return at once, so the piano roll never blocks on
+a request. The edits themselves still go through the document commands, one undo step each.
 
 ## Models
 
@@ -91,8 +113,9 @@ build.sh                       release build and .oudep packaging
 ## Settings and uninstall
 
 - Settings: `Data/AiPlugin/settings.json` in the OpenUtau data folder.
-- Uninstall: **Tools → Packages**, or delete `Data/Dependencies/openutau-ai`. The Plugins menu
-  keeps its items until a restart, because a loaded assembly cannot be unloaded in place.
+- Uninstall (package): **Tools → Packages**, or delete `Data/Dependencies/openutau-ai`. The Plugins
+  menu keeps its items until a restart, because a loaded assembly cannot be unloaded in place.
+- Uninstall (traditional): delete `OpenUtau.AiPlugin.dll` from the Plugins folder.
 
 ## Licence
 
