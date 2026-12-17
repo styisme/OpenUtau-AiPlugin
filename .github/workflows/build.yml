@@ -14,9 +14,12 @@ jobs:
         with:
           path: plugin
       # The plugin compiles against the app it plugs into, so the host comes along as a sibling.
+      # This points at the branch that adds the plugin loader; switch it back to openutau/OpenUtau
+      # and the default branch once that pull request is merged.
       - uses: actions/checkout@v4
         with:
-          repository: openutau/OpenUtau
+          repository: styisme/OpenUtau
+          ref: feature/plugin-host
           path: openutau
       - uses: actions/setup-dotnet@v4
         with:
