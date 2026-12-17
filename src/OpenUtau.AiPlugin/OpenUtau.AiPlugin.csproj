@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The AI assistant as an OpenUtau package. The app is only a plugin host here: this project
+       references the app to get the plugin interface, but every window, model list and request
+       lives in this assembly, so installing or deleting one folder adds or removes the feature.
+
+       Build against an OpenUtau checkout with -p:OpenUtauRoot=<path to OpenUtau>; the default
+       assumes the checkout sits next to this repository. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackageId>OpenUtau.AiPlugin</PackageId>
+    <Version>1.0.0</Version>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <SatelliteResourceLanguages>none</SatelliteResourceLanguages>
+    <DebugType>embedded</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <OpenUtauRoot Condition="'$(OpenUtauRoot)' == ''">$(MSBuildThisFileDirectory)..\..\..\openutau-pr</OpenUtauRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Avalonia comes with the app; referencing it keeps the XAML compiler happy at build time. -->
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(OpenUtauRoot)\OpenUtau.Core\OpenUtau.Core.csproj" />
+    <ProjectReference Include="$(OpenUtauRoot)\OpenUtau\OpenUtau.csproj" />
+  </ItemGroup>
+</Project>

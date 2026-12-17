@@ -1,0 +1,8 @@
+id: openutau-ai
+version: 1.0.0
+description: >-
+  An AI assistant inside OpenUtau: chat with a local or cloud model and let it edit the project
+  through the same tools the editor uses, plus a command line tool for outside agents.
+entrypoints:
+  - loader: DllLoader
+    path: OpenUtau.AiPlugin.dll

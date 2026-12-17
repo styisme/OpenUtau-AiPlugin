@@ -1,0 +1,37 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: plugin
+      # The plugin compiles against the app it plugs into, so the host comes along as a sibling.
+      - uses: actions/checkout@v4
+        with:
+          repository: openutau/OpenUtau
+          path: openutau
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build package
+        working-directory: plugin
+        env:
+          OPENUTAU_ROOT: ${{ github.workspace }}/openutau
+        run: |
+          chmod +x build.sh
+          ./build.sh
+      - name: Build cli
+        working-directory: plugin
+        run: dotnet build src/OpenUtau.AiPlugin.Cli -p:OpenUtauRoot=${{ github.workspace }}/openutau
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oudep
+          path: plugin/dist/*.oudep

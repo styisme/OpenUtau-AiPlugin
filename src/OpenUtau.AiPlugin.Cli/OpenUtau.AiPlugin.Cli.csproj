@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The same project tools the assistant uses, for an outside agent: an IDE assistant, a script,
+       another chat window. Not part of the .oudep: the package only needs the plugin assembly, and
+       the CLI is a developer tool that runs next to an OpenUtau install. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>openutau-ai-cli</AssemblyName>
+    <RootNamespace>OpenUtau.AiPlugin.Cli</RootNamespace>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <SatelliteResourceLanguages>none</SatelliteResourceLanguages>
+    <DebugType>embedded</DebugType>
+    <OpenUtauRoot Condition="'$(OpenUtauRoot)' == ''">$(MSBuildThisFileDirectory)..\..\..\openutau-pr</OpenUtauRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenUtau.AiPlugin\OpenUtau.AiPlugin.csproj" />
+    <ProjectReference Include="$(OpenUtauRoot)\OpenUtau.Core\OpenUtau.Core.csproj" />
+  </ItemGroup>
+</Project>
