@@ -9,6 +9,7 @@
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](#系统要求)
 [![OpenUtau](https://img.shields.io/badge/OpenUtau-.NET%2010%20%E7%89%88-green.svg)](#系统要求)
 [![License](https://img.shields.io/badge/license-MIT-orange.svg)](#许可证)
+[![AI disclosure](https://img.shields.io/badge/AI-95%25%20%E7%94%9F%E6%88%90-blueviolet.svg)](AI_DISCLOSURE.md)
 
 一个 OpenUtau 插件：主窗口多一个 **AI** 菜单，让本地或云端的大模型读你的工程、改你的工程，也能写 LRC/SRT 草稿、填词、改写歌词。
 
@@ -180,6 +181,19 @@ Linux：        ~/.local/share/OpenUtau/AiPlugin/settings.json
 
 ---
 
+## 🤖 AI 与透明度
+
+本项目按 [styisme/ai-development-guidelines](https://github.com/styisme/ai-development-guidelines)（v1.0.0，CC BY 4.0）执行：**人类负责需求、审阅、验收与发布决策，AI 负责生成，生成内容必须可验证、可披露。**
+
+- [AI_DISCLOSURE.md](AI_DISCLOSURE.md) — AI 参与范围、人类工作、验证状态与已知风险（约 95% 代码由 AI 生成）
+- [docs/AI-DEVELOPMENT-GUIDELINES.md](docs/AI-DEVELOPMENT-GUIDELINES.md) — 完整规范中译副本（上游 CC BY 4.0）
+- [DEVELOPMENT_CONSTRAINTS.md](DEVELOPMENT_CONSTRAINTS.md) — 本仓库的真实开发条件：哪些验证做了、哪些没条件做
+- [SECURITY.md](SECURITY.md) — 密钥处理、数据外发、工具权限与安装包风险
+
+一句话总结验证边界：菜单安装与批处理可发现性经过 headless 与反射验证，CLI 做过冒烟；**真实 GUI 里的逐项点击尚未由人类完成**，细节见开发约束说明。
+
+---
+
 ## 🐛 常见问题
 
 <details>
@@ -264,6 +278,9 @@ OpenUtau 正在运行，文件被锁定，复制失败或被清理。完全退�
 ```text
 OpenUtau-AiPlugin/
 ├── README.md / CHANGELOG.md / CONTRIBUTING.md / LICENSE
+├── AI_DISCLOSURE.md                       # AI 生成声明
+├── DEVELOPMENT_CONSTRAINTS.md             # 开发环境约束与诚实声明
+├── SECURITY.md                            # 安全说明
 ├── icon.svg / icon.ico                     # 图标
 ├── build.sh                                # 构建 + 打 .oudep + 输出独立 DLL
 ├── build/
@@ -280,8 +297,11 @@ OpenUtau-AiPlugin/
 ├── src/OpenUtau.AiPlugin.Host/             # 宿主层：只往 Plugins 菜单挂五项
 ├── src/OpenUtau.AiPlugin.Cli/              # openutau-ai-cli
 ├── docs/
-│   └── 使用说明.md                          # 安装与使用教程
-└── .github/workflows/build.yml             # CI：构建 .oudep / CLI / 安装包
+│   ├── 使用说明.md                          # 安装与使用教程
+│   └── AI-DEVELOPMENT-GUIDELINES.md        # AI 开发规范中译副本（CC BY 4.0）
+└── .github/
+    ├── workflows/build.yml                 # CI：构建 .oudep / CLI / 安装包
+    └── pull_request_template.md            # PR 自查清单
 ```
 
 历史产物不入库，由 [GitHub Releases](https://github.com/styisme/OpenUtau-AiPlugin/releases) 分发。

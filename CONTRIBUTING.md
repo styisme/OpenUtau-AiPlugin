@@ -2,6 +2,12 @@
 
 感谢参与 OpenUtau AI assistant 的开发！本项目采用轻量但明确的源代码管理规范：Conventional Commits + SemVer 2.0.0 + CHANGELOG，CI 全自动验证。
 
+本项目按 [styisme/ai-development-guidelines](https://github.com/styisme/ai-development-guidelines) v1.0.0 执行 AI 协作规范（副本见 [docs/AI-DEVELOPMENT-GUIDELINES.md](docs/AI-DEVELOPMENT-GUIDELINES.md)）。提 PR 前请读完：
+
+- [AI_DISCLOSURE.md](AI_DISCLOSURE.md) — 哪些是 AI 生成的、哪些验证过
+- [DEVELOPMENT_CONSTRAINTS.md](DEVELOPMENT_CONSTRAINTS.md) — 本仓库能做什么验证、不能做什么
+- [SECURITY.md](SECURITY.md) — 密钥、数据外发与工具权限的边界
+
 ## 本地开发
 
 需要 .NET 10 SDK，以及一份 OpenUtau 源码（插件引用它的 `OpenUtau.Core`）。
@@ -103,6 +109,8 @@ dotnet build src/OpenUtau.AiPlugin.Cli  -p:OpenUtauRoot="$OPENUTAU_ROOT"
 
 ## PR / 推送流程
 
+- 模板见 [.github/pull_request_template.md](.github/pull_request_template.md)，自查清单七项
 - 直接推送 `main` 或发起 PR 均可，但 **CI（构建 + 打包）必须通过**
 - 改动核心程序集后，至少本地验证一次「传统插件可被发现」：`Assembly.LoadFile` + `GetExportedTypes` 应能拿到 5 个 `BatchEdit`，且程序集引用里**没有** `OpenUtau`
 - 界面改动请在 Windows 或 Linux 上实际启动 OpenUtau 看一眼，headless 验证不等于肉眼确认
+- 公共行为有变（菜单项、工具名、设置文件字段、安装路径、最低版本）时，**必须**同步更新 [AI_DISCLOSURE.md](AI_DISCLOSURE.md) 的「验证状态 / 已知局限」与 [DEVELOPMENT_CONSTRAINTS.md](DEVELOPMENT_CONSTRAINTS.md) 的敏感模块表

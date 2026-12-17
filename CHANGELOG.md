@@ -9,6 +9,17 @@
 >   发新版时把 `[Latest]` 头衔移到新条目上，旧条目改为 `## X.Y.Z`。
 >   两个 `[Latest]` 同时存在时，CI 只取文件中靠上的那一个。
 
+## [Unreleased]
+
+### Added
+
+- `AI_DISCLOSURE.md`：AI 参与范围、人类工作、自动化边界、验证状态与已知风险
+- `docs/AI-DEVELOPMENT-GUIDELINES.md`：上游 ai-development-guidelines v1.0.0 中译副本（CC BY 4.0）
+- `DEVELOPMENT_CONSTRAINTS.md`：开发环境勾选清单、诚实声明与敏感模块验证状态表
+- `SECURITY.md`：密钥处理、数据外发、工具权限、安装包与插件加载风险
+- `.github/pull_request_template.md`：七项自查（AI 参与程度 / 编译 / 传统插件可发现性 / 真机确认 / 敏感代码审阅 / 文档同步 / 无密钥入库）
+- README 增加「AI 与透明度」章节与徽章
+
 ## [Latest] 1.3.0
 
 ### Added
