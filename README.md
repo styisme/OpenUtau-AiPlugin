@@ -12,7 +12,7 @@ only uses the plugin mechanism the app has had for years.
 
 **1. As a package (builds that can load UI plugins)**
 
-1. Get `openutau-ai-1.1.0.oudep` from [Releases](../../releases).
+1. Get `openutau-ai-1.2.0.oudep` from [Releases](../../releases).
 2. OpenUtau → **Tools → Packages** → *Install* → pick the file.
 3. Restart, then use the new **Plugins** menu.
 
@@ -26,12 +26,20 @@ Any other build logs an unknown loader and leaves the menu empty; use method 2 i
 
    | Platform | Folder |
    | --- | --- |
-   | Windows | `%APPDATA%\OpenUtau\Plugins` |
-   | macOS | `~/Library/Application Support/OpenUtau/Plugins` |
-   | Linux | `~/.local/share/OpenUtau/Plugins` |
+   | Windows (installed) | `Documents\OpenUtau\Plugins` |
+   | Windows (portable) | `Plugins` next to `OpenUtau.exe` |
+   | macOS | `~/Library/OpenUtau/Plugins` |
+   | Linux | `~/.local/share/OpenUtau/Plugins` (or `$XDG_DATA_HOME/OpenUtau/Plugins`) |
 
-3. Select a part, open the piano roll's **Notes** menu: `AI: Ask the assistant...`,
-   `AI: Draft LRC/SRT...`, `AI: Fill lyrics...`, `AI: Rewrite lyrics...`, `AI: Settings...`.
+3. The main window gains an **AI** menu just before *Help* — `Free chat...`, `Draft LRC/SRT...`,
+   `Fill lyrics...`, `Rewrite lyrics...`, `AI settings...` — so the assistant is reachable without
+   opening the piano roll. The piano roll's **Notes** menu lists the same five under the batch edits,
+   with an `AI: ` prefix.
+
+The menu is added through Avalonia's visual tree, because a stock build has no plugin API to ask: the
+window is an Avalonia window and this is an Avalonia library. No app type is reflected on, nothing is
+patched, and the items open the plugin's own windows. On a build with the plugin host the entry is
+skipped, since the Plugins menu already lists the same things.
 
 A DLL in that folder is scanned for `BatchEdit` implementations, which is exactly what these five
 are: launchers that open the assistant window and return at once, so the piano roll never blocks on

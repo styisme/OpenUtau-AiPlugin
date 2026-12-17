@@ -45,6 +45,7 @@ namespace OpenUtau.AiPlugin {
             ["ai.empty"] = "(empty reply)",
             ["ai.track"] = "track",
             ["ai.error.noprovider"] = "No AI provider is configured. Open AI settings first.",
+            ["ai.error.noproject"] = "Open a project first, then ask the assistant to edit it.",
             ["ai.error.noollama"] = "Ollama was not found on PATH. Install it from ollama.com, then reopen this window.",
             ["ai.filetosend"] = "Choose a lyric or text file",
             ["ai.downloaddone"] = "Downloaded {0}",

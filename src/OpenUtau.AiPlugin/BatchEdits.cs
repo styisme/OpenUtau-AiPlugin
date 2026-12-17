@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using OpenUtau.Core;
 using OpenUtau.Core.Doc;
+using OpenUtau.AiPlugin.Views;
 using OpenUtau.Core.Editing;
 
 namespace OpenUtau.AiPlugin {
@@ -21,6 +22,9 @@ namespace OpenUtau.AiPlugin {
         protected AiBatchEdit(string name, Action action) {
             Name = name;
             this.action = action;
+            // The app builds these while its main window is already on screen, so this is a second,
+            // later chance to add the main window menu if the startup retries ran out.
+            AiMainMenu.EnsureInstalled();
         }
 
         /// <summary>Shown as is: the app only translates keys it knows, and it cannot know ours.</summary>

@@ -19,11 +19,13 @@ Two ways in, depending on the OpenUtau build:
    Copy OpenUtau.AiPlugin.dll — not the .Host.dll — into the folder next to the singers and
    renderers, then restart:
 
-     Windows: %APPDATA%\OpenUtau\Plugins
-     macOS:   ~/Library/Application Support/OpenUtau/Plugins
-     Linux:   ~/.local/share/OpenUtau/Plugins   (or $XDG_DATA_HOME/OpenUtau/Plugins)
+     Windows, installed:   Documents\OpenUtau\Plugins
+     Windows, portable:    Plugins next to OpenUtau.exe
+     macOS:                ~/Library/OpenUtau/Plugins
+     Linux:                ~/.local/share/OpenUtau/Plugins (or $XDG_DATA_HOME/OpenUtau/Plugins)
 
-   The piano roll's Notes menu then lists, under the batch edits:
+   The main window also gains an AI menu, before Help, with the same five entries, so nothing has to
+   be done from the piano roll. And the piano roll's Notes menu lists, under the batch edits:
 
      AI: Ask the assistant...
      AI: Draft LRC/SRT...
@@ -33,6 +35,10 @@ Two ways in, depending on the OpenUtau build:
 
    These are launchers: they open the assistant window and return, so the piano roll never waits
    on a model. Every edit the assistant makes is its own undo step.
+
+   How the menu gets there: the window is an Avalonia window and the plugin is an Avalonia library, so
+   the item is added through the visual tree. Nothing is patched, no app type is reflected on, and the
+   entry points are the plugin's own windows.
 
 Models
   Local:   Ollama (http://localhost:11434/v1), llama.cpp server (http://localhost:8080/v1),

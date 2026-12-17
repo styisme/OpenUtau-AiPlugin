@@ -44,13 +44,19 @@ namespace OpenUtau.AiPlugin {
 
         static void Open(AiAssistantMode mode, string? prompt) {
             var owner = Owner;
-            if (owner == null || DocManager.Inst.Project == null) {
+            if (owner == null) {
+                // No main window means the app is shutting down; nothing to put the window in.
                 return;
             }
             try {
                 if (!AiClient.Inst.IsConfigured) {
                     // Sending the user to the settings first is friendlier than an error on send.
                     OpenSettings();
+                    return;
+                }
+                if (DocManager.Inst.Project == null) {
+                    // Reachable from the main window menu, where there is no part to work on yet.
+                    AiNotice.Show(owner, AiStrings.Get("ai.error.noproject"));
                     return;
                 }
                 var window = new AiAssistantWindow(mode, prompt);
