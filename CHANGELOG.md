@@ -1,4 +1,4 @@
-﻿# Changelog
+# Changelog
 
 本项目的重要变更都记录在此文件。
 
@@ -11,6 +11,12 @@
 
 ## [Unreleased]
 
+## [Latest] 1.4.0
+
+### Changed
+
+- `.oudep` 的入口点改为 `loader: PluginDll`，与 OpenUtau 的包机制对齐（上游 PR #2679）：包里的 DLL 走 `Data/Plugins` 那条相同的加载路径，装好即出现在钢琴卷帘的**批量编辑**菜单，不再依赖单独的 `Plugins` 菜单。旧构建会写"未知加载器"，包照装但不生效
+
 ### Added
 
 - `AI_DISCLOSURE.md`：AI 参与范围、人类工作、自动化边界、验证状态与已知风险
@@ -20,7 +26,7 @@
 - `.github/pull_request_template.md`：七项自查（AI 参与程度 / 编译 / 传统插件可发现性 / 真机确认 / 敏感代码审阅 / 文档同步 / 无密钥入库）
 - README 增加「AI 与透明度」章节与徽章
 
-## [Latest] 1.3.0
+## 1.3.0
 
 ### Added
 

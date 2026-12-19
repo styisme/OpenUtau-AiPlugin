@@ -1,4 +1,4 @@
-﻿# 安全说明
+# 安全说明
 
 OpenUtau AI assistant 会把你的工程内容发给模型，并让模型直接改写这份工程。使用前请先了解下面几条边界。
 
@@ -43,7 +43,7 @@ OpenUtau AI assistant 会把你的工程内容发给模型，并让模型直接�
 
 - `Plugins` 目录里的 DLL 与 `.oudep` 都是托管程序集，运行时与 OpenUtau 同权限
 - 装第三方插件前应当看过源码；本仓库只保证自己这两个程序集的行为
-- `.oudep` 通过 `loader: DllLoader` 加载，该加载器来自上游 PR [#2679](https://github.com/openutau/OpenUtau/pull/2679)，未合并前仅在本仓库的构建里存在
+- `.oudep` 通过 `loader: PluginDll` 加载，该加载器来自上游 PR [#2679](https://github.com/openutau/OpenUtau/pull/2679)，未合并前只有带它的构建能装即用
 
 ## 安装包
 

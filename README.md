@@ -1,10 +1,10 @@
-﻿<img src="/icon.svg" alt="icon" width="120" />
+<img src="/icon.svg" alt="icon" width="120" />
 
 # OpenUtau AI assistant
 
 > 让模型直接改你的工程 —— OpenUtau AI 助手插件
 
-[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.4.0-blue.svg)](CHANGELOG.md)
 [![CI](https://github.com/styisme/OpenUtau-AiPlugin/actions/workflows/build.yml/badge.svg)](https://github.com/styisme/OpenUtau-AiPlugin/actions/workflows/build.yml)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](#系统要求)
 [![OpenUtau](https://img.shields.io/badge/OpenUtau-.NET%2010%20%E7%89%88-green.svg)](#系统要求)
@@ -60,13 +60,21 @@
 4. 安装程序会自己找 OpenUtau 的 `Plugins` 目录，找不到就手动选
 5. 完成后可以勾选启动 OpenUtau
 
-### 方式二：`.oudep` 包（需要带插件加载器的构建）
+### 方式二：`.oudep` 包（需要支持插件入口点的构建）
 
 1. 下载 `openutau-ai-X.Y.Z.oudep`
 2. OpenUtau → **工具 → 包管理器** → 安装 → 选中该文件
-3. 重启，主窗口多出 **Plugins** 菜单
+3. 重启，钢琴卷帘的**批量编辑**菜单里出现 `AI: …` 各项
 
-这个方式依赖 [`loader: DllLoader`](https://github.com/openutau/OpenUtau/pull/2679)。没有该加载器的构建会在日志里报"未知加载器"，菜单保持为空——改用方式三。
+包清单里声明的就是 OpenUtau 自己的包机制：
+
+```yaml
+entrypoints:
+  - loader: PluginDll
+    path: OpenUtau.AiPlugin.dll
+```
+
+即 [`openutau/OpenUtau#2679`](https://github.com/openutau/OpenUtau/pull/2679) 引入的 `PluginDll` 加载器——包里的 DLL 走的是 `Data/Plugins` 那条完全相同的加载路径。没有该加载器的构建会在日志里写"未知加载器"，包照装但不生效，请改用方式一或三。
 
 ### 方式三：传统插件（当前所有发行版都能用）
 
@@ -79,7 +87,7 @@
 |macOS|`~/Library/OpenUtau/Plugins`|
 |Linux|`~/.local/share/OpenUtau/Plugins`（或 `$XDG_DATA_HOME/OpenUtau/Plugins`）|
 
-1. 把 `OpenUtau.AiPlugin.dll` 复制进去（**不要** `OpenUtau.AiPlugin.Host.dll`，那是 `.oudep` 内部用的）
+1. 把 `OpenUtau.AiPlugin.dll` 复制进去
 2. 重启 OpenUtau
 3. 主窗口菜单栏出现 **AI**（在"帮助"前面）；钢琴卷帘的 **Notes** 菜单里也有同样五项
 
@@ -200,7 +208,7 @@ Linux：        ~/.local/share/OpenUtau/AiPlugin/settings.json
 <summary><b>Q1：菜单里没有 AI？</b></summary>
 
 - 确认 DLL 位置正确，且文件名就是 `OpenUtau.AiPlugin.dll`
-- 确认放的是**核心 DLL**，不是 `OpenUtau.AiPlugin.Host.dll`
+- 确认放的是 `OpenUtau.AiPlugin.dll` 本身，不是解压出来的子目录
 - 帮助 → 显示日志，搜索 `AI menu` 或 `Could not add the AI menu`
 - 完全退出后重启 OpenUtau
 
@@ -264,6 +272,7 @@ OpenUtau 正在运行，文件被锁定，复制失败或被清理。完全退�
 
 |版本|主要改动|
 |-|-|
+|**v1.4.0**|`.oudep` 改用 `PluginDll` 入口点，与 OpenUtau 的包机制对齐|
 |**v1.3.0**|提供 Inno Setup 安装包；README / CHANGELOG / CONTRIBUTING / 使用说明统一为固定格式|
 |v1.2.0|传统 DLL 也拥有主窗口 AI 菜单；未打开工程时给出提示|
 |v1.1.0|拆成核心 + 宿主两层，传统 DLL 正式可用|
@@ -294,7 +303,6 @@ OpenUtau-AiPlugin/
 │   ├── AiPrompts.cs / AiTypes.cs / AiStrings.cs / AiSettingsStore.cs
 │   ├── AiActions.cs / BatchEdits.cs
 │   └── Views/                              # 对话窗、设置窗、主窗口菜单、工程宿主
-├── src/OpenUtau.AiPlugin.Host/             # 宿主层：只往 Plugins 菜单挂五项
 ├── src/OpenUtau.AiPlugin.Cli/              # openutau-ai-cli
 ├── docs/
 │   ├── 使用说明.md                          # 安装与使用教程

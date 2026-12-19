@@ -3,8 +3,7 @@
 ; 用途：把 OpenUtau.AiPlugin.dll 安装到 OpenUtau 的 Plugins 目录
 ;       安装完成后可选自动启动 OpenUtau
 ;
-; 只装「核心」程序集：OpenUtau.AiPlugin.Host.dll 是 .oudep 包内部用的宿主层，
-; 走 Plugins 目录的传统安装不需要它，装了反而会多出一套菜单。
+; 只装宿主无关的那一个程序集：包里的 .oudep 装的也是它，两条安装路径同一份代码。
 ;
 ; 版本号优先级：命令行 /DMyAppVersion=X.Y.Z > dist 里 DLL 的文件版本 > 0.0.0-dev
 ; =====================================================================

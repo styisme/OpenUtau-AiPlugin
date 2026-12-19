@@ -1,4 +1,4 @@
-﻿# AI 生成声明
+# AI 生成声明
 
 本项目（OpenUtau AI assistant）在开发、重构与文档整理过程中使用了大型语言模型辅助生成。
 
@@ -11,9 +11,8 @@
 ## AI 参与的部分
 
 - `src/OpenUtau.AiPlugin/`（核心程序集）：模型客户端（OpenAI 兼容，覆盖 Ollama / llama.cpp / LM Studio / DeepSeek / Qwen / OpenAI / Moonshot / 智谱 / OpenRouter）、32 个工程工具、按内存推荐模型的目录、对话窗与设置窗、`AiProjectHost`（一次工具调用一个撤销组）、`BatchEdits`（传统入口）、`AiMainMenu`（视觉树安装主窗口菜单）——均由 AI 生成
-- `src/OpenUtau.AiPlugin.Host/`（宿主程序集）：`IAppPlugin` 实现，把五项挂到 Plugins 菜单，由 AI 生成
 - `src/OpenUtau.AiPlugin.Cli/`：`openutau-ai-cli`，读 / 写 / 批量 / 干跑 / 常驻会话，由 AI 生成
-- 上游 PR [openutau/OpenUtau#2679](https://github.com/openutau/OpenUtau/pull/2679)：`OpenUtau/Plugins/DllLoader.cs`、`AppPlugins.cs`、主窗口 `PluginsMenu`、`PluginsMenuTest.cs`，由 AI 在 fork 中生成
+- 上游 PR [openutau/OpenUtau#2679](https://github.com/openutau/OpenUtau/pull/2679)：`OpenUtau.Core/Plugins/PluginDll.cs`、`PluginDllLoader`、`DocManager` 的加载入口，由 AI 在 fork 中生成
 - `build.sh`、`package/oudep.yaml`、`package/README.txt`、`build/installer.iss`、`.github/workflows/build.yml`：构建、打包与安装脚本，由 AI 生成
 - `icon.svg` / `icon.ico` / `build/wizard-*.bmp`：由 AI 用脚本绘制
 - 全部文档：README、CHANGELOG、CONTRIBUTING、`docs/使用说明.md`、本声明与安全说明，由 AI 起草
@@ -23,7 +22,7 @@
 - 定义产品方向：要"把 AI 融进 OpenUtau"、要 API + 本地模型、要 CLI；在 #2677 被维护者以"应做成插件或 fork"关闭后，决定"做成插件"而不是继续争
 - 决定技术路线：先加上游插件加载器（#2679），再把 AI 拆成独立仓库；在插件加载器尚未合并时，指定走"传统插件法"让功能今天就能用
 - 界定权限与边界：AI 助手可以读写工程、CLI 可以改文件；确认失败要降级而不是崩溃
-- 决定版本节奏与对外口径：1.0.0 → 1.1.0 → 1.2.0 → 1.3.0 各发一次，PR / Release 文案由人工过目
+- 决定版本节奏与对外口径：1.0.0 → 1.1.0 → 1.2.0 → 1.3.0 → 1.4.0 各发一次，PR / Release 文案由人工过目
 - 指定文档格式：要求按 `openutau-cn-to-ja` 的 README / CHANGELOG / CONTRIBUTING / 安装脚本格式对齐，并要求补 AI 声明与安全说明
 - 保留审计与回滚权：所有改动在 Git 历史与 GitHub PR 中可追溯，可随时回退或删除仓库
 
@@ -35,7 +34,7 @@
 
 ## 验证状态
 
-- **已通过**：GitHub Actions `plugin` 任务（Linux：`./build.sh` 产出 `.oudep` 与独立 DLL、编译 CLI）与 `installer` 任务（Windows：Inno Setup 打包 `Setup.exe`），tag `v1.3.0` 上双双 success
+- **已通过**：GitHub Actions `plugin` 任务（Linux：`./build.sh` 产出 `.oudep` 与独立 DLL、编译 CLI）与 `installer` 任务（Windows：Inno Setup 打包 `Setup.exe`），tag `v1.3.0`、`v1.4.0` 上双双 success
 - **已本地验证**：
   - 传统插件可发现性 —— 按 `DocManager.SearchAllPlugins` 的真实规则 `Assembly.LoadFile` + `GetExportedTypes`，得到 5 个可实例化的 `BatchEdit`，且程序集引用列表里没有 `OpenUtau`
   - 主窗口菜单 —— headless Avalonia 复刻主窗口 + 菜单，调用真实安装逻辑后得到 `File | Tools | AI | Help`、AI 下 6 项、二次调用不重复；带 `PluginsMenu` 的宿主构建上正确跳过

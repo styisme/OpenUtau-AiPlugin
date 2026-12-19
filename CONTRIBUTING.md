@@ -1,4 +1,4 @@
-﻿# 贡献指南
+# 贡献指南
 
 感谢参与 OpenUtau AI assistant 的开发！本项目采用轻量但明确的源代码管理规范：Conventional Commits + SemVer 2.0.0 + CHANGELOG，CI 全自动验证。
 
@@ -21,7 +21,6 @@ export OPENUTAU_ROOT=/path/to/OpenUtau
 
 # 3. 单独编译某一层
 dotnet build src/OpenUtau.AiPlugin -p:OpenUtauRoot="$OPENUTAU_ROOT"
-dotnet build src/OpenUtau.AiPlugin.Host -p:OpenUtauRoot="$OPENUTAU_ROOT"
 dotnet build src/OpenUtau.AiPlugin.Cli  -p:OpenUtauRoot="$OPENUTAU_ROOT"
 
 # 4. 打包安装程序（Windows，需要 Inno Setup 6）
@@ -35,7 +34,6 @@ dotnet build src/OpenUtau.AiPlugin.Cli  -p:OpenUtauRoot="$OPENUTAU_ROOT"
 | 目录 | 职责 |
 |---|---|
 | `src/OpenUtau.AiPlugin/` | 核心程序集：模型客户端、工具、窗口、主窗口菜单、传统 `BatchEdit` 入口。**不引用主程序**，因此能在官方发行版加载 |
-| `src/OpenUtau.AiPlugin.Host/` | 宿主程序集：实现 `IAppPlugin`，只负责把五项挂到 Plugins 菜单 |
 | `src/OpenUtau.AiPlugin.Cli/` | 命令行工具 `openutau-ai-cli`，只依赖 `OpenUtau.Core` |
 | `package/` | `.oudep` 元数据与包内说明 |
 | `build/` | Inno Setup 脚本与安装向导图片 |
@@ -98,7 +96,6 @@ dotnet build src/OpenUtau.AiPlugin.Cli  -p:OpenUtauRoot="$OPENUTAU_ROOT"
 1. **更新版本号**（三处 + 文档）：
    - `package/oudep.yaml` — `version:`（`build.sh` 从这里读版本并命名产物）
    - `src/OpenUtau.AiPlugin/OpenUtau.AiPlugin.csproj` — `<Version>`（安装包用它的文件版本作默认值）
-   - `src/OpenUtau.AiPlugin.Host/OpenUtau.AiPlugin.Host.csproj` — `<Version>`
    - `README.md` — 版本徽章与版本历史表
 2. **更新 CHANGELOG.md**：新条目用 `## [Latest] X.Y.Z`，旧条目去掉 `[Latest]`
 3. **构建**：`./build.sh`，确认 `dist/` 里 `.oudep` 与独立 DLL 都在

@@ -13,11 +13,9 @@ OUT="dist/openutau-ai-${VERSION}.oudep"
 export DOTNET_ROOT=${DOTNET_ROOT:-$HOME/.dotnet}
 export PATH="$DOTNET_ROOT:$PATH"
 
-# The core assembly is what a stock OpenUtau loads from Data/Plugins; the host assembly only makes
-# sense on a build with the DllLoader, and references the core one.
+# The core assembly is what both install paths load: Data/Plugins on a stock build, or the same
+# assembly through the package entry point on a build with the PluginDll loader.
 dotnet build src/OpenUtau.AiPlugin/OpenUtau.AiPlugin.csproj -c Release -v q --nologo \
-  -p:OpenUtauRoot="$OPENUTAU"
-dotnet build src/OpenUtau.AiPlugin.Host/OpenUtau.AiPlugin.Host.csproj -c Release -v q --nologo \
   -p:OpenUtauRoot="$OPENUTAU"
 
 rm -rf dist/stage
@@ -25,13 +23,12 @@ mkdir -p dist/stage dist
 cp package/oudep.yaml dist/stage/
 cp package/README.txt dist/stage/
 cp src/OpenUtau.AiPlugin/bin/Release/net10.0/OpenUtau.AiPlugin.dll dist/stage/
-cp src/OpenUtau.AiPlugin.Host/bin/Release/net10.0/OpenUtau.AiPlugin.Host.dll dist/stage/
 # Also publish the core assembly on its own: copying it to Data/Plugins is the traditional install,
 # and it works on every build, because a batch edit is all it needs to be discovered.
 cp src/OpenUtau.AiPlugin/bin/Release/net10.0/OpenUtau.AiPlugin.dll dist/
 
 rm -f "$OUT"
-(cd dist/stage && zip -q -9 "../$(basename "$OUT")" oudep.yaml README.txt OpenUtau.AiPlugin.dll OpenUtau.AiPlugin.Host.dll)
+(cd dist/stage && zip -q -9 "../$(basename "$OUT")" oudep.yaml README.txt OpenUtau.AiPlugin.dll)
 
 echo "built $OUT"
 if command -v sha256sum >/dev/null 2>&1; then
